@@ -19,7 +19,7 @@ Claude installs it, organizes the project and tells you when it is done. After t
 - write down what changed and what comes next when a task ends;
 - check the notes it edited and fix broken links, oversized notes and notes missing from the map, with a backup.
 
-These are written instructions, and Claude can miss them, especially the last one. For a full cleanup at any time, type `/organize`, or just `organize`.
+These are written instructions, so Claude may occasionally miss one. For a full cleanup at any time, type `/organize`, or just `organize`.
 
 ## What your project gets
 
