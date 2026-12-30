@@ -1,59 +1,61 @@
-# Organizador de projetos para o Claude Code
+# Project organizer for Claude Code
 
-Uma skill que limpa e organiza a memória de um projeto, para o Claude gastar menos tokens.
-Serve para qualquer projeto: código, jogo, site, vídeo, estudo, textos.
+A skill that cleans up and organizes a project's memory, so Claude spends fewer tokens.
+It works for any project: code, games, websites, videos, studies, writing.
 
-**A ideia:** em vez de um `CLAUDE.md` gigante lido em toda mensagem, o projeto passa a ter um arquivo curto de regras, um mapa e uma nota por assunto. O Claude olha o mapa e abre só a nota de que precisa.
+**The idea:** instead of one giant `CLAUDE.md` read in every conversation, the project gets a short rules file, a map, and one note per topic. Claude checks the map and opens only the note it needs.
 
-## Como usar
+## How to use it
 
-Abra o Claude Code na pasta do seu projeto e cole:
+Open Claude Code in your project folder and paste:
 
 ```text
-Instale a skill deste repositório e rode ela no meu projeto: https://github.com/G-antoni8/organizador-de-projetos
+Install the skill from this repository and run it on my project: https://github.com/G-antoni8/organizador-de-projetos
 ```
 
-Ele instala, organiza e avisa quando terminar. Nas próximas vezes, em qualquer projeto, basta:
+Claude installs it, organizes the project and tells you when it is done. After that, just talk to Claude as usual. It will:
+
+- open only the note for the topic you bring up;
+- write down what changed and what comes next when a task ends;
+- check the notes it edited and fix broken links, oversized notes and notes missing from the map, with a backup.
+
+These are written instructions, and Claude can miss them, especially the last one. For a full cleanup at any time, type `/organize`, or just `organize`.
+
+## What your project gets
 
 ```text
-/organizar
-```
-
-## O que seu projeto ganha
-
-```text
-seu-projeto/
-├── CLAUDE.md               regras curtas, lidas sempre
-├── MAPA.md                 índice: qual nota abrir para cada assunto
+your-project/
+├── CLAUDE.md            short rules, always read
+├── MAP.md               index: which note to open for each topic
 └── docs/
-    ├── proximos-passos.md  onde o trabalho parou e o que falta
-    ├── <assunto>.md        uma nota por assunto, lida só quando precisa
-    ├── historico/          registros antigos, que o Claude não lê
-    └── backup/             cópia de tudo antes de mudar
+    ├── next-steps.md    where the work stopped and what is left
+    ├── <topic>.md       one note per topic, read only when needed
+    ├── history/         old records, which Claude does not read
+    └── backup/          a copy of each note before a cleanup changes it
 ```
 
-## Comandos
+## Commands
 
-Só o primeiro é necessário. Os outros também funcionam em português comum ("faz uma faxina", "por hoje é isso").
+All optional. Plain language works too ("clean up the notes", "that's it for today").
 
-| Comando | O que faz |
+| Command | What it does |
 |---|---|
-| `/organizar` | Na primeira vez, monta tudo. Depois, faz a faxina. |
-| `/organizar abrir <assunto>` | Retoma um assunto lendo só a nota dele |
-| `/organizar fechar` | Anota onde parou antes de encerrar a conversa |
-| `/organizar medir` | Mostra o que está pesando, sem mudar nada |
+| `/organize` | Sets everything up the first time. After that, runs a full cleanup. |
+| `/organize open <topic>` | Resumes a topic by reading only its note |
+| `/organize close` | Records where you stopped before you end the conversation |
+| `/organize measure` | Shows what is taking up space, without changing anything |
 
-## Segurança
+## Safety
 
-- Não altera o seu código, só as notas.
-- Copia cada nota para `docs/backup/` antes de mudar.
-- Não apaga nem muda arquivos de lugar sem mostrar a lista e receber o seu ok.
+- It does not change your code, only your notes.
+- It copies each note to `docs/backup/` before reorganizing it.
+- It never deletes or moves files without showing you the list and getting your OK.
 
-O Python é opcional: com ele a medição é automática, sem ele o Claude confere manualmente. O Obsidian também é opcional: abra a pasta do projeto como cofre para ver as notas em grafo.
+Small projects will not save tokens: the savings come when notes grow. Python is optional: with it, measuring is automatic; without it, Claude checks by hand. Obsidian is optional too: open the project folder as a vault to see the notes as a graph.
 
-## Instruções para o Claude que recebeu este link
+## Instructions for the Claude that received this link
 
-1. Clone este repositório numa pasta temporária, fora do projeto do usuário.
-2. Copie a pasta `organizar/` para `~/.claude/skills/organizar/` (no Windows, `%USERPROFILE%\.claude\skills\organizar\`). Se já existir uma skill com esse nome que não veio daqui, pergunte antes de substituir.
-3. Se o usuário pediu para rodar no projeto, leia `~/.claude/skills/organizar/SKILL.md` e siga na pasta aberta. Não precisa reiniciar.
-4. Avise que o comando é `/organizar` e que, se ele não aparecer, basta usar `/reload-skills` ou abrir uma conversa nova.
+1. Clone this repository into a temporary folder, outside the user's project.
+2. Copy the `organize/` folder to `~/.claude/skills/organize/` (on Windows, `%USERPROFILE%\.claude\skills\organize\`). If a skill with that name exists and did not come from here, ask before replacing it.
+3. If the user asked you to run it on the project, read `~/.claude/skills/organize/SKILL.md` and follow it in the open folder. No restart is needed.
+4. Tell the user that the command is `/organize`, and that if it does not show up, they can run `/reload-skills` or open a new conversation.
