@@ -69,3 +69,7 @@ Small projects will not save tokens: the savings come when notes grow. Python is
 2. Copy the `organize/` folder to `~/.claude/skills/organize/` (on Windows, `%USERPROFILE%\.claude\skills\organize\`). If a skill with that name exists and did not come from here, ask before replacing it.
 3. If the user asked you to run it on the project, read `~/.claude/skills/organize/SKILL.md` and follow it in the open folder. No restart is needed.
 4. Tell the user that the command is `/organize`, and that if it does not show up, they can run `/reload-skills` or open a new conversation.
+
+## Credits
+
+Created by Gabe ([@G-antoni8](https://github.com/G-antoni8)).
