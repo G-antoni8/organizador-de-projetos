@@ -45,13 +45,23 @@ All optional. Plain language works too ("clean up the notes", "that's it for tod
 | `/organize close` | Records where you stopped before you end the conversation |
 | `/organize measure` | Shows what is taking up space, without changing anything |
 
+## Works with Obsidian
+
+The notes are plain Markdown and link to each other with Obsidian's `[[wikilink]]` syntax, so a project organized by `/organize` is already a ready-made Obsidian vault:
+
+- `MAP.md` links to every note, and notes link to related notes, so the graph view shows how your topics connect.
+- Backups in `docs/backup/` end in `.bak`, so Obsidian ignores them and they do not clutter the graph.
+- Nothing to install: no plugin, no settings. Obsidian is optional and the skill works the same without it.
+
+To try it: run `/organize` in your project, then in Obsidian choose **Open folder as vault** and pick the project folder. Start from `MAP.md`.
+
 ## Safety
 
 - It does not change your code, only your notes.
 - It copies each note to `docs/backup/` before reorganizing it.
 - It never deletes or moves files without showing you the list and getting your OK.
 
-Small projects will not save tokens: the savings come when notes grow. Python is optional: with it, measuring is automatic; without it, Claude checks by hand. Obsidian is optional too: open the project folder as a vault to see the notes as a graph.
+Small projects will not save tokens: the savings come when notes grow. Python is optional: with it, measuring is automatic; without it, Claude checks by hand.
 
 ## Instructions for the Claude that received this link
 
